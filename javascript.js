@@ -33,5 +33,17 @@ function operate(firstNumber, secondNumber, operator) {
     }
 }
 
-// create a function that updates the global variables i created 
-buttonSelect = document.querySelectorAll('button')
+// create an event function that updates the global variables i created 
+// will select all the digit buttons
+// for each digit button, when clicked, we will pull out the value of the event target and assign it to new_number
+//
+digitSelect = document.querySelectorAll('.digit')
+displaySelect = document.querySelector('.display')
+digitSelect.forEach((digit) => {
+    digit.addEventListener('click', function(event) {
+        let new_number = event.target.textContent;
+        numberOne = new_number;
+        displaySelect.textContent = numberOne
+
+    })
+})
