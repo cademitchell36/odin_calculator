@@ -61,10 +61,18 @@ digitSelect.forEach((digit) => {
     //for each operator button if the operator variable is an empty string, update it to be the operator that was clicked
 operatorSelector = document.querySelectorAll('.add-sign, .sub-sign, .mult-sign, .div-sign');
 //Add a check to see if all of my variables are filled in, so if an operator is clicked again, it will evaluate, save the answer as the new nyumber one
+    // the display will display this new numberOne
+    // the other two variables will be cleared out
 operatorSelector.forEach((sign) => {
     sign.addEventListener('click', function(event){
        let new_operator = event.target.textContent;
-       //if (numberOne !== '' &&)
+       if (numberOne !== '' && numberTwo !== '' && operator_sign !== ''){
+        let answer = operate(numberOne, numberTwo, operator_sign);
+        numberOne = answer;
+        displaySelect.textContent = numberOne;
+        numberTwo = '';
+        operator_sign = ''
+       }
        if (operator_sign === ''){
         operator_sign = new_operator
        }
