@@ -85,6 +85,15 @@ equals_button = document.querySelector('.equal-sign')
 // create an event for the equal sign for when clicked
 //it should run the operator on the variables we have filled in and put the answer in the display
 equals_button.addEventListener('click', function(event) {
+   
+   if (numberOne === '' || numberTwo === '' || operator_sign === ''){
+    displaySelect.textContent = 'error';
+    return;
+   }
+   if (operator_sign === '/' && numberTwo === '0'){
+    displaySelect.textContent = 'you cant divide by zero silly';
+    return
+   }
    let answer = operate(numberOne, numberTwo, operator_sign);
    console.log(answer);
    displaySelect.textContent = answer
